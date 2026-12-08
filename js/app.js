@@ -122,13 +122,27 @@ function buatIkonMarker(idLokasi) {
   });
 }
 
-// Memperbarui warna dan label seluruh marker di peta setiap kali pilihan atau hasil berubah
+// Memperbarui warna, label, dan urutan tumpukan (z-index) seluruh marker di peta
 function perbaruiSemuaMarker() {
   for (let i = 0; i < daftarLokasi.length; i++) {
     const idLokasi = daftarLokasi[i].id;
     const marker = kamusMarker[idLokasi];
     if (marker) {
       marker.setIcon(buatIkonMarker(idLokasi));
+
+      // Marker penting (awal, belajar, tujuan) ditaruh lebih di depan agar tidak tertindih marker biasa
+      if (idLokasi === titikAwal) {
+        marker.setZIndexOffset(1000);
+      } else if (statusBelajar[idLokasi] !== undefined) {
+        marker.setZIndexOffset(950);
+      } else {
+        const sumberUrutan = urutanTujuanAktif !== null ? urutanTujuanAktif : daftarTujuan;
+        if (cariIndeksDiArray(sumberUrutan, idLokasi) !== -1) {
+          marker.setZIndexOffset(900);
+        } else {
+          marker.setZIndexOffset(0);
+        }
+      }
     }
   }
 }
@@ -476,7 +490,7 @@ function tampilkanKartuHasil(hasilRute) {
 
     const jarakRuas = document.createElement("span");
     jarakRuas.className = "jarak-ruas";
-    jarakRuas.textContent = ruas.jarak + " m";
+    jarakRuas.textContent = ruas.jarak.toLocaleString("id-ID") + " m";
 
     const teksJalur = document.createElement("div");
     teksJalur.className = "jalur-ruas";
@@ -492,8 +506,8 @@ function tampilkanKartuHasil(hasilRute) {
     wadahRuas.appendChild(kartuRuas);
   }
 
-  // 3. Tampilkan total jarak di kotak gelap
-  angkaTotal.textContent = hasilRute.total + " m";
+  // 3. Tampilkan total jarak di kotak gelap (dengan pemisah ribuan agar mudah dibaca)
+  angkaTotal.textContent = hasilRute.total.toLocaleString("id-ID") + " m";
   kartuHasil.classList.remove("tersembunyi");
 }
 
@@ -622,6 +636,7 @@ function animasikanPenelusuran(namaAlgoritma, urutanId) {
 
   wadahHasil.classList.remove("tersembunyi");
   judulHasil.textContent = "Urutan " + namaAlgoritma + " (sedang berjalan...)";
+  isiHasil.classList.remove("teks-pohon");
   isiHasil.textContent = "";
 
   const daftarTeksLangkah = [];
@@ -727,6 +742,7 @@ function jalankanTampilkanPohon() {
 
   wadahHasil.classList.remove("tersembunyi");
   judulHasil.textContent = "Struktur Tree hasil BFS dari Titik Awal:";
+  isiHasil.classList.add("teks-pohon");
   isiHasil.textContent = formatPohonBerindentasi(akarPohon, "", true, true);
 }
 
@@ -734,6 +750,11 @@ function jalankanTampilkanPohon() {
 document.getElementById("tombol-bfs").addEventListener("click", jalankanBelajarBfs);
 document.getElementById("tombol-dfs").addEventListener("click", jalankanBelajarDfs);
 document.getElementById("tombol-pohon").addEventListener("click", jalankanTampilkanPohon);
+
+// Pastikan ukuran peta Leaflet menyesuaikan ulang saat ukuran jendela atau orientasi HP berubah
+window.addEventListener("resize", function () {
+  peta.invalidateSize();
+});
 
 // Jalankan gambar jalan, marker, dan sinkronisasi panel saat halaman pertama kali dibuka
 gambarSemuaJalan();
