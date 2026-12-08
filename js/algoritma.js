@@ -261,3 +261,52 @@ function dijkstra(graph, asal, tujuan) {
     jalur: jalur
   };
 }
+
+// 8. Menghitung rute multi-tujuan sesuai urutan input pengguna.
+// Setiap ruas perjalanan dari satu titik ke titik berikutnya dicari jalur terpendeknya memakai Dijkstra.
+// Mengembalikan format: { urutan: [...], ruas: [{ dari, ke, jarak, jalur }, ...], total }
+function ruteSesuaiUrutan(graph, idAwal, daftarIdTujuan) {
+  if (!idAwal || !daftarIdTujuan || daftarIdTujuan.length === 0) {
+    return null;
+  }
+
+  // Pastikan seluruh tujuan bisa dicapai dari titik awal memakai BFS (semuaTerhubung)
+  if (!semuaTerhubung(graph, idAwal, daftarIdTujuan)) {
+    return null;
+  }
+
+  // Gabungkan titik awal dan seluruh daftar tujuan menjadi urutan perjalanan lengkap
+  const urutan = [idAwal];
+  for (let i = 0; i < daftarIdTujuan.length; i++) {
+    urutan.push(daftarIdTujuan[i]);
+  }
+
+  const ruas = [];
+  let total = 0;
+
+  // Hitung jalur terpendek untuk tiap pasangan titik yang bersebelahan: [0->1], [1->2], dst.
+  for (let i = 0; i < urutan.length - 1; i++) {
+    const dari = urutan[i];
+    const ke = urutan[i + 1];
+
+    const hasilDijkstra = dijkstra(graph, dari, ke);
+    if (hasilDijkstra.jarak === Infinity) {
+      return null;
+    }
+
+    ruas.push({
+      dari: dari,
+      ke: ke,
+      jarak: hasilDijkstra.jarak,
+      jalur: hasilDijkstra.jalur
+    });
+
+    total = total + hasilDijkstra.jarak;
+  }
+
+  return {
+    urutan: urutan,
+    ruas: ruas,
+    total: total
+  };
+}

@@ -44,9 +44,33 @@
           </div>
 
           <div class="baris-tombol">
-            <button id="tombol-reset" class="tombol-sekunder" type="button">
-              Reset Pilihan
+            <button id="tombol-hitung" class="tombol-utama" type="button">
+              Hitung Rute
             </button>
+            <button id="tombol-reset" class="tombol-sekunder" type="button">
+              Reset
+            </button>
+          </div>
+          <p id="pesan-peringatan" class="pesan-peringatan tersembunyi"></p>
+        </section>
+
+        <!-- Kartu Hasil Rute (disembunyikan sebelum pengguna menekan Hitung Rute) -->
+        <section id="kartu-hasil" class="kartu tersembunyi">
+          <h2>Hasil Rute</h2>
+
+          <div class="kelompok-pilihan">
+            <div class="label-pilihan">Urutan Kunjungan</div>
+            <div id="wadah-chip-urutan" class="wadah-chip"></div>
+          </div>
+
+          <div class="kelompok-pilihan">
+            <div class="label-pilihan">Rincian Tiap Ruas</div>
+            <div id="wadah-daftar-ruas" class="daftar-ruas"></div>
+          </div>
+
+          <div class="kotak-total">
+            <div class="label-total">Total Jarak Tempuh</div>
+            <div id="angka-total-jarak" class="angka-total">0 m</div>
           </div>
         </section>
       </div>
