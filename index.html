@@ -42,6 +42,32 @@
               <li class="kotak-kosong">Belum ada tujuan dipilih</li>
             </ul>
           </div>
+        </section>
+
+        <!-- Kartu 2: Pilihan mode perhitungan rute -->
+        <section class="kartu">
+          <h2>2. Pilih cara menjalankan rute</h2>
+          <div class="daftar-mode">
+            <label class="kartu-mode aktif" id="kartu-mode-urutan">
+              <input type="radio" name="mode-rute" value="urutan" checked>
+              <div class="isi-kartu-mode">
+                <div class="judul-mode">Sesuai Urutan</div>
+                <div class="keterangan-mode">
+                  Mengunjungi tujuan persis sesuai urutan daftar yang kamu pilih.
+                </div>
+              </div>
+            </label>
+
+            <label class="kartu-mode" id="kartu-mode-greedy">
+              <input type="radio" name="mode-rute" value="greedy">
+              <div class="isi-kartu-mode">
+                <div class="judul-mode">Otomatis (Greedy)</div>
+                <div class="keterangan-mode">
+                  Selalu menuju tujuan terdekat berikutnya berdasarkan jarak jalan.
+                </div>
+              </div>
+            </label>
+          </div>
 
           <div class="baris-tombol">
             <button id="tombol-hitung" class="tombol-utama" type="button">
@@ -54,9 +80,9 @@
           <p id="pesan-peringatan" class="pesan-peringatan tersembunyi"></p>
         </section>
 
-        <!-- Kartu Hasil Rute (disembunyikan sebelum pengguna menekan Hitung Rute) -->
+        <!-- Kartu 3: Hasil Rute (disembunyikan sebelum pengguna menekan Hitung Rute) -->
         <section id="kartu-hasil" class="kartu tersembunyi">
-          <h2>Hasil Rute</h2>
+          <h2>3. Hasil rute</h2>
 
           <div class="kelompok-pilihan">
             <div class="label-pilihan">Urutan Kunjungan</div>
@@ -71,6 +97,35 @@
           <div class="kotak-total">
             <div class="label-total">Total Jarak Tempuh</div>
             <div id="angka-total-jarak" class="angka-total">0 m</div>
+          </div>
+
+          <p id="kalimat-perbandingan" class="kotak-perbandingan"></p>
+        </section>
+
+        <!-- Kartu Mode Belajar: visualisasi BFS, DFS, dan Tree dari Titik Awal -->
+        <section class="kartu">
+          <h2>Mode Belajar</h2>
+          <p class="teks-petunjuk">
+            Amati urutan penelusuran graph dan struktur pohon (Tree) mulai dari <strong>Titik Awal (S)</strong>.
+          </p>
+
+          <div class="baris-tombol-belajar">
+            <button id="tombol-bfs" class="tombol-belajar" type="button">
+              Jalankan BFS
+            </button>
+            <button id="tombol-dfs" class="tombol-belajar" type="button">
+              Jalankan DFS
+            </button>
+            <button id="tombol-pohon" class="tombol-belajar" type="button">
+              Tampilkan Pohon
+            </button>
+          </div>
+
+          <p id="pesan-belajar" class="pesan-peringatan tersembunyi"></p>
+
+          <div id="wadah-hasil-belajar" class="kotak-belajar tersembunyi">
+            <div id="judul-hasil-belajar" class="judul-hasil-belajar"></div>
+            <pre id="isi-hasil-belajar" class="teks-hasil-belajar"></pre>
           </div>
         </section>
       </div>

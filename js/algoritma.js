@@ -310,3 +310,120 @@ function ruteSesuaiUrutan(graph, idAwal, daftarIdTujuan) {
     total: total
   };
 }
+
+// 7. Membangun struktur Tree (pohon) berdasarkan urutan penelusuran BFS dari titik awal.
+// Setiap node di pohon memiliki: id, induk (null untuk akar), dan daftar anak ([]).
+function buatPohon(graph, idAwal) {
+  if (!graph[idAwal]) {
+    return null;
+  }
+
+  // Node paling atas disebut akar (root) dan tidak memiliki induk
+  const akar = {
+    id: idAwal,
+    induk: null,
+    anak: []
+  };
+
+  // Gunakan Queue (array + shift) seperti BFS agar cabang pohon terbentuk lapis demi lapis
+  const antrean = [akar];
+  const sudahDikunjungi = {};
+  sudahDikunjungi[idAwal] = true;
+
+  while (antrean.length > 0) {
+    const nodeSekarang = antrean.shift();
+    const daftarTetangga = graph[nodeSekarang.id];
+
+    for (let i = 0; i < daftarTetangga.length; i++) {
+      const idTetangga = daftarTetangga[i].ke;
+
+      // Hanya buat cabang anak ke tetangga yang belum pernah masuk ke pohon
+      // agar tidak terbentuk siklus (tree tidak boleh punya siklus)
+      if (!sudahDikunjungi[idTetangga]) {
+        sudahDikunjungi[idTetangga] = true;
+
+        const nodeAnak = {
+          id: idTetangga,
+          induk: nodeSekarang.id,
+          anak: []
+        };
+
+        nodeSekarang.anak.push(nodeAnak);
+        antrean.push(nodeAnak);
+      }
+    }
+  }
+
+  return akar;
+}
+
+// 9. Menghitung rute multi-tujuan dengan strategi Greedy (Nearest Neighbor).
+// Urutan input pengguna diabaikan: dari posisi sekarang selalu memilih tujuan
+// yang BELUM dikunjungi dengan jarak LEWAT JALAN (hasil Dijkstra) paling dekat.
+// Mengembalikan format yang sama dengan ruteSesuaiUrutan: { urutan, ruas, total }.
+function ruteGreedy(graph, idAwal, daftarIdTujuan) {
+  if (!idAwal || !daftarIdTujuan || daftarIdTujuan.length === 0) {
+    return null;
+  }
+
+  // Pastikan seluruh tujuan dapat dicapai dari titik awal memakai BFS
+  if (!semuaTerhubung(graph, idAwal, daftarIdTujuan)) {
+    return null;
+  }
+
+  // Salin daftar tujuan ke array baru agar daftar input asli milik pengguna tidak ikut berubah
+  const belumDikunjungi = [];
+  for (let i = 0; i < daftarIdTujuan.length; i++) {
+    belumDikunjungi.push(daftarIdTujuan[i]);
+  }
+
+  let posisiSekarang = idAwal;
+  const urutan = [idAwal];
+  const ruas = [];
+  let total = 0;
+
+  // Ulangi terus selama masih ada tujuan yang belum dikunjungi
+  while (belumDikunjungi.length > 0) {
+    let indeksTerbaik = -1;
+    let hasilTerbaik = null;
+    let jarakTerpendek = Infinity;
+
+    // Bandingkan jarak lewat jalan (Dijkstra) dari posisiSekarang ke semua tujuan yang tersisa
+    for (let i = 0; i < belumDikunjungi.length; i++) {
+      const calonTujuan = belumDikunjungi[i];
+      const hasilCalon = dijkstra(graph, posisiSekarang, calonTujuan);
+
+      if (hasilCalon.jarak < jarakTerpendek) {
+        jarakTerpendek = hasilCalon.jarak;
+        hasilTerbaik = hasilCalon;
+        indeksTerbaik = i;
+      }
+    }
+
+    if (indeksTerbaik === -1 || hasilTerbaik === null) {
+      return null;
+    }
+
+    // Ambil tujuan terdekat, hapus dari daftar belumDikunjungi, lalu catat sebagai langkah berikutnya
+    const tujuanTerpilih = belumDikunjungi[indeksTerbaik];
+    belumDikunjungi.splice(indeksTerbaik, 1);
+
+    urutan.push(tujuanTerpilih);
+    ruas.push({
+      dari: posisiSekarang,
+      ke: tujuanTerpilih,
+      jarak: hasilTerbaik.jarak,
+      jalur: hasilTerbaik.jalur
+    });
+
+    total = total + hasilTerbaik.jarak;
+    // Pindahkan posisiSekarang ke tujuan yang baru saja dikunjungi
+    posisiSekarang = tujuanTerpilih;
+  }
+
+  return {
+    urutan: urutan,
+    ruas: ruas,
+    total: total
+  };
+}

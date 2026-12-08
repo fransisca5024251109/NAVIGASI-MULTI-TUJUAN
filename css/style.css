@@ -349,6 +349,109 @@ body {
   font-weight: 800;
 }
 
+/* Pilihan mode radio berbentuk kartu */
+.daftar-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kartu-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: #f8f4e6;
+  border: 2px solid #dfd7bc;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.kartu-mode input[type="radio"] {
+  margin-top: 3px;
+  accent-color: #4b5d2a;
+  cursor: pointer;
+}
+
+/* Kartu mode yang sedang aktif diberi border dan latar halus warna tema */
+.kartu-mode.aktif {
+  border-color: #4b5d2a;
+  background-color: #eef3df;
+}
+
+.judul-mode {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #3f3526;
+}
+
+.keterangan-mode {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #6b5e4c;
+}
+
+/* Kotak satu kalimat perbandingan jarak antar kedua mode */
+.kotak-perbandingan {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: #eef3df;
+  border: 1px solid #c5d1a6;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #37451e;
+}
+
+/* Tombol dan kotak hasil untuk kartu Mode Belajar */
+.baris-tombol-belajar {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tombol-belajar {
+  flex: 1 1 30%;
+  padding: 9px 10px;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 10px;
+  background-color: #f5f3ff;
+  color: #5b21b6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tombol-belajar:hover {
+  background-color: #ede9fe;
+}
+
+.kotak-belajar {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f8f4e6;
+  border: 1.5px solid #dfd7bc;
+  border-radius: 10px;
+}
+
+.judul-hasil-belajar {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5b21b6;
+  margin-bottom: 6px;
+}
+
+.teks-hasil-belajar {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #3f3526;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* Peta mengambil seluruh sisa lebar dan tinggi layar */
 .area-peta {
   flex: 1;
@@ -408,6 +511,36 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+/* Marker Mode Belajar (BFS / DFS): lingkaran ungu bernomor langkah dengan animasi muncul */
+@keyframes menyalaUngu {
+  0% {
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.marker-belajar {
+  width: 26px;
+  height: 26px;
+  background-color: #7c3aed;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.55);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: menyalaUngu 0.3s ease-out;
 }
 
 /* Pengaturan khusus layar HP: peta pindah ke atas dan panel ke bawah peta */
