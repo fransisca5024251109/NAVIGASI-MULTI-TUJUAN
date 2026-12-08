@@ -64,39 +64,32 @@ gambarSemuaMarker();
 // Bangun adjacency list graph kampus dari data lokasi dan jalan menggunakan fungsi di algoritma.js
 const graphKampus = buatGraph(daftarLokasi, daftarJalan);
 
-// Fungsi pengujian sederhana untuk Tahap 2 agar bisa dicek lewat tombol di panel maupun console
-function jalankanTesTahap2() {
-  const lokasiAwalUji = "grha";
-  const daftarTujuanUji = ["perpus", "robotika", "asrama"];
-
-  const hasilBfs = bfs(graphKampus, lokasiAwalUji);
-  const hasilDfs = dfs(graphKampus, lokasiAwalUji);
-  const statusTerhubung = semuaTerhubung(graphKampus, lokasiAwalUji, daftarTujuanUji);
-
-  // Ambil contoh jarak satu ruas dari adjacency list (tetangga pertama Perpustakaan)
-  const tetanggaPerpus = graphKampus["perpus"];
-  const contohRuas = "perpus -> " + tetanggaPerpus[0].ke + " = " + tetanggaPerpus[0].jarak + " meter";
+// Fungsi pengujian sederhana untuk Tahap 3 agar hasil Dijkstra bisa dicek lewat tombol maupun console
+function jalankanTesTahap3() {
+  const hasil1 = dijkstra(graphKampus, "grha", "asrama");
+  const hasil2 = dijkstra(graphKampus, "masjid", "informatika");
+  const hasil3 = dijkstra(graphKampus, "robotika", "tower_2");
 
   const ringkasan =
-    "Jumlah node di graph: " + Object.keys(graphKampus).length + "\n" +
-    "Contoh edge: " + contohRuas + "\n\n" +
-    "BFS dari " + lokasiAwalUji + " (" + hasilBfs.length + " node):\n" +
-    hasilBfs.join(" -> ") + "\n\n" +
-    "DFS dari " + lokasiAwalUji + " (" + hasilDfs.length + " node):\n" +
-    hasilDfs.join(" -> ") + "\n\n" +
-    "Semua tujuan [" + daftarTujuanUji.join(", ") + "] terhubung? " + statusTerhubung;
+    "1) grha -> asrama\n" +
+    "   Jarak: " + hasil1.jarak + " meter\n" +
+    "   Jalur: " + hasil1.jalur.join(" -> ") + "\n\n" +
+    "2) masjid -> informatika\n" +
+    "   Jarak: " + hasil2.jarak + " meter\n" +
+    "   Jalur: " + hasil2.jalur.join(" -> ") + "\n\n" +
+    "3) robotika -> tower_2\n" +
+    "   Jarak: " + hasil3.jarak + " meter\n" +
+    "   Jalur: " + hasil3.jalur.join(" -> ");
 
-  document.getElementById("hasil-tes-tahap2").textContent = ringkasan;
+  document.getElementById("hasil-tes-tahap3").textContent = ringkasan;
 
-  // Cetak juga struktur lengkap graph ke Console browser agar bisa diinspeksi
-  console.log("=== TES TAHAP 2 ===");
-  console.log("Adjacency List graphKampus:", graphKampus);
-  console.log("BFS dari " + lokasiAwalUji + ":", hasilBfs);
-  console.log("DFS dari " + lokasiAwalUji + ":", hasilDfs);
-  console.log("semuaTerhubung:", statusTerhubung);
+  console.log("=== TES TAHAP 3 (DIJKSTRA) ===");
+  console.log("grha -> asrama:", hasil1);
+  console.log("masjid -> informatika:", hasil2);
+  console.log("robotika -> tower_2:", hasil3);
 }
 
-const tombolTesTahap2 = document.getElementById("tombol-tes-tahap2");
-if (tombolTesTahap2) {
-  tombolTesTahap2.addEventListener("click", jalankanTesTahap2);
+const tombolTesTahap3 = document.getElementById("tombol-tes-tahap3");
+if (tombolTesTahap3) {
+  tombolTesTahap3.addEventListener("click", jalankanTesTahap3);
 }
