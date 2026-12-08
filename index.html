@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigasi Multi Tujuan - Kampus ITS</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wadah-utama">
+    <aside class="panel-kiri">
+      <header class="header-panel">
+        <h1>Navigasi Multi Tujuan</h1>
+        <p>Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+      </header>
+
+      <div class="isi-panel">
+        <section class="kartu">
+          <h2>Peta Kampus ITS Sukolilo</h2>
+          <p class="teks-petunjuk">
+            Tahap 2: Pengujian algoritma dasar graph (Haversine, Adjacency List, BFS, DFS, dan cek keterhubungan).
+          </p>
+          <button id="tombol-tes-tahap2" class="tombol-utama" type="button">
+            Jalankan Tes Tahap 2
+          </button>
+          <pre id="hasil-tes-tahap2" class="kotak-tes">Klik tombol di atas untuk melihat hasil uji graph, BFS, dan DFS...</pre>
+        </section>
+      </div>
+    </aside>
+
+    <main class="area-peta">
+      <div id="peta"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
