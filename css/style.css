@@ -7,39 +7,55 @@
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f3f6f4;
-  color: #1f2937;
+  background-color: #f4efe0;
+  color: #3f3526;
 }
 
+/* Membagi layar menjadi 2 kolom: panel kiri (380px) dan peta di sisa layar */
 .wadah-utama {
   display: flex;
   height: 100vh;
   width: 100%;
 }
 
+/* Panel kiri bertema kertas krem hangat dan bisa di-scroll jika isinya panjang */
 .panel-kiri {
   width: 380px;
-  background-color: #f3f6f4;
-  border-right: 1px solid #d1d5db;
+  background-color: #f4efe0;
+  border-right: 2px solid #dfd7bc;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
 }
 
+/* Header panel memakai gradasi hijau olive tua ke hijau lumut hangat sesuai referensi */
 .header-panel {
-  background: linear-gradient(135deg, #0f5132, #0d9488);
-  color: #ffffff;
+  background: linear-gradient(135deg, #4b5d2a, #7b9142);
+  color: #fffdf6;
   padding: 20px;
+  border-bottom: 3px solid #6e5038;
+}
+
+.lencana-header {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background-color: rgba(255, 253, 246, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
 }
 
 .header-panel h1 {
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   margin-bottom: 4px;
 }
 
 .header-panel p {
   font-size: 0.85rem;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .isi-panel {
@@ -49,55 +65,147 @@ body {
   gap: 14px;
 }
 
+/* Kartu krem terang bersudut membulat ala papan informasi taman */
 .kartu {
-  background-color: #ffffff;
-  border-radius: 12px;
+  background-color: #fffdf6;
+  border: 1.5px solid #dfd7bc;
+  border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 10px rgba(75, 93, 42, 0.08);
 }
 
 .kartu h2 {
   font-size: 1rem;
-  color: #0f5132;
+  color: #4b5d2a;
   margin-bottom: 8px;
 }
 
 .teks-petunjuk {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   line-height: 1.5;
-  color: #4b5563;
+  color: #6b5e4c;
 }
 
-.tombol-utama {
-  margin-top: 12px;
+.kelompok-pilihan {
+  margin-top: 14px;
+}
+
+.label-pilihan {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #6e5038;
+  margin-bottom: 6px;
+}
+
+.kotak-kosong {
+  padding: 10px 12px;
+  background-color: #f7f2e3;
+  border: 1.5px dashed #cfc5a6;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  color: #7c6f5b;
+  list-style: none;
+}
+
+.daftar-tujuan {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Baris item titik awal atau tujuan di dalam panel */
+.item-lokasi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background-color: #f8f4e6;
+  border: 1px solid #dfd7bc;
+  border-radius: 10px;
+}
+
+.info-item-lokasi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nama-item-lokasi {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #3f3526;
+  word-break: break-word;
+}
+
+/* Lencana bulat "S" dan nomor tujuan di panel */
+.lencana-bulat {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lencana-awal {
+  background-color: #4b7a34;
+}
+
+.lencana-tujuan {
+  background-color: #d97724;
+}
+
+/* Tombol silang kecil untuk menghapus item tujuan */
+.tombol-hapus {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ebe3cc;
+  color: #6e5038;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tombol-hapus:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.baris-tombol {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.tombol-sekunder {
   width: 100%;
   padding: 10px 14px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #0f5132, #0d9488);
-  color: #ffffff;
-  font-size: 0.9rem;
+  border: 1.5px solid #cfc4a3;
+  border-radius: 10px;
+  background-color: #efe9d4;
+  color: #5c4938;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.tombol-utama:hover {
-  opacity: 0.92;
+.tombol-sekunder:hover {
+  background-color: #e4dcbf;
 }
 
-.kotak-tes {
-  margin-top: 12px;
-  padding: 10px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: #334155;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
+/* Peta mengambil seluruh sisa lebar dan tinggi layar */
 .area-peta {
   flex: 1;
   height: 100%;
@@ -108,6 +216,12 @@ body {
   height: 100%;
 }
 
+/* Sentuhan warna kertas hangat pada gambar peta agar serasi dengan tema */
+.leaflet-tile-pane {
+  filter: sepia(15%) saturate(92%) contrast(98%);
+}
+
+/* Marker lokasi biasa: lingkaran biru kecil berborder putih dan bayangan */
 .marker-lokasi {
   width: 16px;
   height: 16px;
@@ -118,6 +232,41 @@ body {
   cursor: pointer;
 }
 
+/* Marker titik awal: lingkaran hijau bertuliskan "S" */
+.marker-awal {
+  width: 28px;
+  height: 28px;
+  background-color: #4b7a34;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Marker titik tujuan: lingkaran oranye bernomor */
+.marker-tujuan {
+  width: 26px;
+  height: 26px;
+  background-color: #d97724;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Pengaturan khusus layar HP: peta pindah ke atas dan panel ke bawah peta */
 @media (max-width: 768px) {
   .wadah-utama {
     flex-direction: column-reverse;
@@ -133,6 +282,6 @@ body {
   .panel-kiri {
     width: 100%;
     border-right: none;
-    border-top: 1px solid #d1d5db;
+    border-top: 2px solid #dfd7bc;
   }
 }

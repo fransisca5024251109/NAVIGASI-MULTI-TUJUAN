@@ -5,37 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navigasi Multi Tujuan - Kampus ITS</title>
 
+  <!-- CSS Leaflet 1.9.4 dari CDN jsdelivr untuk mengatur tampilan peta dan kontrolnya -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 
+  <!-- CSS buatan sendiri untuk tata letak panel, kartu, dan marker -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="wadah-utama">
+    <!-- Panel kiri berisi kontrol dan informasi navigasi -->
     <aside class="panel-kiri">
       <header class="header-panel">
+        <div class="lencana-header">Peta Kampus ITS Sukolilo</div>
         <h1>Navigasi Multi Tujuan</h1>
         <p>Struktur Data &amp; Analisa Algoritma (EC234303)</p>
       </header>
 
       <div class="isi-panel">
+        <!-- Kartu 1: Pemilihan titik awal dan daftar tujuan lewat klik di peta -->
         <section class="kartu">
-          <h2>Peta Kampus ITS Sukolilo</h2>
+          <h2>1. Pilih titik di peta</h2>
           <p class="teks-petunjuk">
-            Tahap 3: Pengujian algoritma Dijkstra untuk mencari jalur terpendek antar dua lokasi.
+            Klik titik pertama untuk <strong>Titik Awal (S)</strong>, klik titik berikutnya untuk menambah <strong>Tujuan</strong>, dan klik tujuan lagi untuk membatalkan.
           </p>
-          <button id="tombol-tes-tahap3" class="tombol-utama" type="button">
-            Jalankan Tes Dijkstra (Tahap 3)
-          </button>
-          <pre id="hasil-tes-tahap3" class="kotak-tes">Klik tombol di atas untuk melihat hasil jalur terpendek Dijkstra...</pre>
+
+          <div class="kelompok-pilihan">
+            <div class="label-pilihan">Titik Awal</div>
+            <div id="tampilan-titik-awal" class="kotak-kosong">
+              Belum dipilih — klik satu titik di peta
+            </div>
+          </div>
+
+          <div class="kelompok-pilihan">
+            <div class="label-pilihan">Daftar Tujuan</div>
+            <ul id="daftar-tujuan-panel" class="daftar-tujuan">
+              <li class="kotak-kosong">Belum ada tujuan dipilih</li>
+            </ul>
+          </div>
+
+          <div class="baris-tombol">
+            <button id="tombol-reset" class="tombol-sekunder" type="button">
+              Reset Pilihan
+            </button>
+          </div>
         </section>
       </div>
     </aside>
 
+    <!-- Area kanan untuk menampilkan peta interaktif Leaflet -->
     <main class="area-peta">
       <div id="peta"></div>
     </main>
   </div>
 
+  <!-- Urutan script wajib: Leaflet -> data.js -> algoritma.js -> app.js -->
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/data.js"></script>
   <script src="js/algoritma.js"></script>
