@@ -467,6 +467,24 @@ body {
   color: #37451e;
 }
 
+.tombol-putar-ulang {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #c5d1a6;
+  border-radius: 10px;
+  background-color: #f8f4e6;
+  color: #4b5d2a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tombol-putar-ulang:hover {
+  background-color: #eef3df;
+}
+
 /* Tombol dan kotak hasil untuk kartu Mode Belajar */
 .baris-tombol-belajar {
   margin-top: 12px;
@@ -611,6 +629,20 @@ body {
   justify-content: center;
   cursor: pointer;
   animation: menyalaUngu 0.3s ease-out;
+}
+
+/* Ikon kendaraan yang bergerak di sepanjang rute */
+.marker-kendaraan {
+  width: 34px;
+  height: 34px;
+  background-color: #fffdf6;
+  border: 2.5px solid #4b5d2a;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Pengaturan khusus layar HP: peta pindah ke atas dan panel ke bawah peta */

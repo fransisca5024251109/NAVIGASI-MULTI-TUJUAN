@@ -34,6 +34,9 @@ const kamusMarker = {};
 let layerRutePeta = [];
 let statusBelajar = {};
 let timerAnimasiBelajar = null;
+let markerKendaraan = null;
+let timerKendaraan = null;
+let ruteAktifTerakhir = null;
 
 // Mencari objek lokasi dari daftarLokasi berdasarkan id
 function cariLokasiDenganId(idDicari) {
@@ -185,9 +188,24 @@ function bersihkanModeBelajar(sembunyikanWadah) {
   }
 }
 
+// Menghentikan animasi kendaraan yang sedang berjalan dan menghapus ikonnya dari peta
+function hentikanAnimasiKendaraan() {
+  if (timerKendaraan !== null) {
+    clearInterval(timerKendaraan);
+    timerKendaraan = null;
+  }
+
+  if (markerKendaraan !== null) {
+    peta.removeLayer(markerKendaraan);
+    markerKendaraan = null;
+  }
+}
+
 // Menghapus garis rute yang sebelumnya digambar dan menyembunyikan kartu hasil
 function bersihkanHasilRute() {
   bersihkanModeBelajar(true);
+  hentikanAnimasiKendaraan();
+  ruteAktifTerakhir = null;
 
   for (let i = 0; i < layerRutePeta.length; i++) {
     peta.removeLayer(layerRutePeta[i]);
@@ -601,7 +619,109 @@ function jalankanHitungRute() {
     hasilDipilih.total,
     hasilLainnya.total
   );
+
+  // Simpan rute aktif lalu mulai animasi kendaraan di sepanjang rute
+  ruteAktifTerakhir = hasilDipilih;
+  jalankanAnimasiKendaraan(hasilDipilih);
 }
+
+// Menggabungkan koordinat seluruh ruas perjalanan menjadi satu daftar berurutan tanpa titik kembar di persambungan
+function kumpulkanKoordinatPerjalanan(hasilRute) {
+  const daftarTitik = [];
+
+  for (let i = 0; i < hasilRute.ruas.length; i++) {
+    const jalurRuas = hasilRute.ruas[i].jalur;
+    for (let j = 0; j < jalurRuas.length; j++) {
+      // Lewati node pertama pada ruas kedua dst. karena sama dengan node terakhir ruas sebelumnya
+      if (i > 0 && j === 0) {
+        continue;
+      }
+      const lokasi = cariLokasiDenganId(jalurRuas[j]);
+      if (lokasi !== null) {
+        daftarTitik.push([lokasi.lat, lokasi.lng]);
+      }
+    }
+  }
+
+  return daftarTitik;
+}
+
+// Menggerakkan ikon kendaraan secara halus di sepanjang rute menggunakan interpolasi linear
+function jalankanAnimasiKendaraan(hasilRute) {
+  hentikanAnimasiKendaraan();
+
+  if (!hasilRute) {
+    return;
+  }
+
+  const daftarTitik = kumpulkanKoordinatPerjalanan(hasilRute);
+  if (daftarTitik.length < 2) {
+    return;
+  }
+
+  const ikonKendaraan = L.divIcon({
+    className: "",
+    html: '<div class="marker-kendaraan" title="Kendaraan">&#x1F6F5;</div>',
+    iconSize: [34, 34],
+    iconAnchor: [17, 17]
+  });
+
+  markerKendaraan = L.marker(daftarTitik[0], {
+    icon: ikonKendaraan,
+    zIndexOffset: 1200,
+    interactive: false
+  }).addTo(peta);
+
+  let indeksSegmen = 0;
+  let langkahSekarang = 0;
+
+  // Hitung jumlah langkah animasi berdasarkan panjang segmen agar laju kendaraan terasa stabil
+  function hitungTotalLangkah(titikA, titikB) {
+    const jarakMeter = hitungJarakMeter(titikA[0], titikA[1], titikB[0], titikB[1]);
+    return Math.max(12, Math.round(jarakMeter / 10));
+  }
+
+  let totalLangkahSegmen = hitungTotalLangkah(daftarTitik[0], daftarTitik[1]);
+
+  timerKendaraan = setInterval(function () {
+    if (indeksSegmen >= daftarTitik.length - 1) {
+      clearInterval(timerKendaraan);
+      timerKendaraan = null;
+      return;
+    }
+
+    const titikA = daftarTitik[indeksSegmen];
+    const titikB = daftarTitik[indeksSegmen + 1];
+
+    // Rasio kemajuan dari 0 (di titikA) hingga 1 (di titikB)
+    const rasio = langkahSekarang / totalLangkahSegmen;
+    const latBaru = titikA[0] + (titikB[0] - titikA[0]) * rasio;
+    const lngBaru = titikA[1] + (titikB[1] - titikA[1]) * rasio;
+
+    markerKendaraan.setLatLng([latBaru, lngBaru]);
+    langkahSekarang = langkahSekarang + 1;
+
+    if (langkahSekarang > totalLangkahSegmen) {
+      indeksSegmen = indeksSegmen + 1;
+      langkahSekarang = 0;
+
+      if (indeksSegmen < daftarTitik.length - 1) {
+        totalLangkahSegmen = hitungTotalLangkah(
+          daftarTitik[indeksSegmen],
+          daftarTitik[indeksSegmen + 1]
+        );
+      } else {
+        clearInterval(timerKendaraan);
+        timerKendaraan = null;
+      }
+    }
+  }, 35);
+}
+
+// Hubungkan tombol putar ulang animasi kendaraan di Kartu 3
+document.getElementById("tombol-putar-kendaraan").addEventListener("click", function () {
+  jalankanAnimasiKendaraan(ruteAktifTerakhir);
+});
 
 // Hubungkan perubahan radio mode agar border kartu langsung pindah dan hasil ikut menyesuaikan jika sedang tampil
 const daftarRadioMode = document.getElementsByName("mode-rute");
