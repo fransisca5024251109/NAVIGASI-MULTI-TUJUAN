@@ -23,8 +23,6 @@ Aplikasi web ini berfungsi layaknya fitur **multi-tujuan** pada aplikasi transpo
 4. **Mode Belajar (BFS, DFS, dan Tree)**
    * **Jalankan BFS** & **Jalankan DFS:** menyalakan marker ungu bernomor satu per satu sesuai urutan penelusuran dan menuliskan urutannya di panel.
    * **Tampilkan Pohon:** membangun struktur **Tree** dari hasil BFS dan menampilkannya sebagai diagram pohon berindentasi.
-5. **Tampilan Responsif (Desktop & HP)**
-   * Di layar besar: panel kiri (`380px`) + peta di kanan. Di layar HP: peta di atas dan panel kontrol di bawahnya.
 
 ---
 
