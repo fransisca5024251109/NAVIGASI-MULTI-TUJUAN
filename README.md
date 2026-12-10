@@ -34,7 +34,6 @@ Aplikasi ini hanya memakai HTML, CSS, dan JavaScript biasa tanpa perlu instalasi
 2. Pilih salah satu cara berikut:
    * **Lewat VS Code (disarankan):** buka folder proyek di VS Code, klik kanan `index.html`, lalu pilih **Open with Live Server**.
    * **Langsung di browser:** *double-click* file `index.html` di File Explorer.
-3. *(Penting)* Koordinat di `js/data.js` adalah perkiraan awal. Sebelum presentasi, cocokkan koordinat masing-masing gedung dengan Google Maps / OpenStreetMap lalu perbarui jika ada yang bergeser.
 
 ---
 
