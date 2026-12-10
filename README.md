@@ -103,15 +103,8 @@ Meskipun tidak selalu optimal untuk masalah urutan kunjungan banyak titik (*Trav
 └── README.md           -> Dokumentasi proyek dan rangkuman materi presentasi
 ```
 
-Urutan pemuatan script di `index.html`:
-`Leaflet 1.9.4` → `js/data.js` → `js/algoritma.js` → `js/app.js`.
 
----
+## Video Simulasi
+https://github.com/user-attachments/assets/68e9320d-96cf-4784-8e23-fd69850b8e0f
 
-## Screenshot
 
-> Tambahkan gambar tangkapan layar aplikasi sebelum pengumpulan atau presentasi (misalnya simpan sebagai `screenshot.png` di folder utama lalu aktifkan baris di bawah):
-
-```markdown
-![Tampilan Aplikasi Navigasi Multi Tujuan ITS](screenshot.png)
-```
