@@ -16,9 +16,10 @@ Aplikasi web ini berfungsi layaknya fitur **multi-tujuan** pada aplikasi transpo
    * **Sesuai Urutan:** mengunjungi seluruh tujuan persis sesuai urutan input pengguna; setiap ruas dicari jalur terpendeknya dengan **Dijkstra**.
    * **Otomatis (Greedy):** mengabaikan urutan input; dari posisi saat ini selalu menuju tujuan belum dikunjungi yang jarak jalannya paling dekat (*Nearest Neighbor* berbasis Dijkstra).
    * Dilengkapi kalimat perbandingan otomatis antara total jarak kedua mode.
-3. **Visualisasi Rute & Animasi Kendaraan**
+3. **Visualisasi Rute, Animasi Stickman, & Efek Musim Gugur**
    * Setiap ruas digambar dengan warna berbeda beralas garis putih. Ruas lebih awal digambar lebih tebal agar ruas yang melewati jalan sama tetap terlihat.
-   * Kamera peta otomatis *zoom* pas ke seluruh rute, angka marker tujuan berubah mengikuti urutan kunjungan sebenarnya, dan ikon kendaraan (`🛵`) bergerak di sepanjang rute.
+   * Kamera peta otomatis *zoom* pas ke seluruh rute, angka marker tujuan berubah mengikuti urutan kunjungan sebenarnya, dan ikon **stickman kepala botak** bergerak di sepanjang rute.
+   * Dilengkapi efek visual daun berguguran (*autumn*) beserta tumpukan daun di bagian bawah peta (bisa dinyalakan/dimatikan).
 4. **Mode Belajar (BFS, DFS, dan Tree)**
    * **Jalankan BFS** & **Jalankan DFS:** menyalakan marker ungu bernomor satu per satu sesuai urutan penelusuran dan menuliskan urutannya di panel.
    * **Tampilkan Pohon:** membangun struktur **Tree** dari hasil BFS dan menampilkannya sebagai diagram pohon berindentasi.

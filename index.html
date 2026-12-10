@@ -109,7 +109,7 @@
           <p id="kalimat-perbandingan" class="kotak-perbandingan"></p>
 
           <button id="tombol-putar-kendaraan" class="tombol-putar-ulang" type="button">
-            Putar Ulang Gerakan Kendaraan
+            Putar Ulang Gerakan Stickman
           </button>
         </section>
 
@@ -145,6 +145,11 @@
     <!-- Area kanan untuk menampilkan peta interaktif Leaflet -->
     <main class="area-peta">
       <div id="peta"></div>
+      <!-- Kanvas transparan di atas peta untuk animasi daun berguguran dan tumpukan daun di bawah -->
+      <canvas id="kanvas-daun" class="kanvas-daun"></canvas>
+      <button id="tombol-daun" class="tombol-daun-peta" type="button">
+        🍂 Daun: Nyala
+      </button>
     </main>
   </div>
 

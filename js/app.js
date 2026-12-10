@@ -74,10 +74,10 @@ function gambarSemuaJalan() {
       ];
 
       L.polyline(titikGaris, {
-        color: "#8c836c",
-        weight: 3,
+        color: "#8b633c",
+        weight: 3.5,
         dashArray: "6, 6",
-        opacity: 0.8
+        opacity: 0.9
       }).addTo(peta);
     }
   }
@@ -659,11 +659,24 @@ function jalankanAnimasiKendaraan(hasilRute) {
     return;
   }
 
+  const svgStickmanBotak =
+    '<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">' +
+    '<circle cx="16" cy="7.5" r="4.8" fill="#fde68a" stroke="#3f3526" stroke-width="1.8"/>' +
+    '<path d="M13.8 5.2 Q15.3 4.2 17 4.9" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<circle cx="14.5" cy="7.8" r="0.7" fill="#3f3526"/>' +
+    '<circle cx="17.5" cy="7.8" r="0.7" fill="#3f3526"/>' +
+    '<line x1="16" y1="12.3" x2="16" y2="21.5" stroke="#3f3526" stroke-width="2" stroke-linecap="round"/>' +
+    '<line x1="16" y1="15" x2="10.5" y2="18.5" stroke="#3f3526" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<line x1="16" y1="15" x2="21.5" y2="17.5" stroke="#3f3526" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<line x1="16" y1="21.5" x2="11.5" y2="28.5" stroke="#3f3526" stroke-width="2" stroke-linecap="round"/>' +
+    '<line x1="16" y1="21.5" x2="20.5" y2="28.5" stroke="#3f3526" stroke-width="2" stroke-linecap="round"/>' +
+    "</svg>";
+
   const ikonKendaraan = L.divIcon({
     className: "",
-    html: '<div class="marker-kendaraan" title="Kendaraan">&#x1F6F5;</div>',
-    iconSize: [34, 34],
-    iconAnchor: [17, 17]
+    html: '<div class="marker-kendaraan" title="Stickman Kepala Botak">' + svgStickmanBotak + "</div>",
+    iconSize: [36, 36],
+    iconAnchor: [18, 18]
   });
 
   markerKendaraan = L.marker(daftarTitik[0], {
@@ -871,13 +884,166 @@ document.getElementById("tombol-bfs").addEventListener("click", jalankanBelajarB
 document.getElementById("tombol-dfs").addEventListener("click", jalankanBelajarDfs);
 document.getElementById("tombol-pohon").addEventListener("click", jalankanTampilkanPohon);
 
+// ============================================================================
+// Efek Visual Musim Gugur (Autumn): daun berguguran + tumpukan daun di dasar peta
+// ============================================================================
+let efekDaunAktif = true;
+
+function mulaiEfekDaunAutumn() {
+  const kanvas = document.getElementById("kanvas-daun");
+  if (!kanvas) {
+    return;
+  }
+
+  const ctx = kanvas.getContext("2d");
+  const warnaDaunAutumn = ["#d97724", "#b45309", "#eab308", "#c2410c", "#7b9142"];
+
+  // Menyamakan resolusi kanvas dengan ukuran kotak peta saat ini
+  function sesuaikanUkuranKanvas() {
+    kanvas.width = kanvas.parentElement.clientWidth;
+    kanvas.height = kanvas.parentElement.clientHeight;
+  }
+  sesuaikanUkuranKanvas();
+
+  // Membuat daftar 26 helai daun yang melayang turun
+  const daftarDaunJatuh = [];
+  for (let i = 0; i < 26; i++) {
+    daftarDaunJatuh.push({
+      x: Math.random() * kanvas.width,
+      y: Math.random() * kanvas.height,
+      ukuran: 7 + Math.random() * 6,
+      kecepatanY: 0.7 + Math.random() * 1.1,
+      sudutGoyang: Math.random() * Math.PI * 2,
+      kecepatanGoyang: 0.02 + Math.random() * 0.02,
+      sudutPutar: Math.random() * Math.PI * 2,
+      kecepatanPutar: (Math.random() - 0.5) * 0.04,
+      warna: warnaDaunAutumn[i % warnaDaunAutumn.length]
+    });
+  }
+
+  // Membuat daftar 50 helai daun yang menumpuk di sepanjang bagian bawah peta
+  const daftarDaunTumpuk = [];
+  for (let i = 0; i < 50; i++) {
+    daftarDaunTumpuk.push({
+      rasioX: i / 49 + (Math.random() - 0.5) * 0.02,
+      jarakDariBawah: 4 + Math.random() * 16,
+      ukuran: 6 + Math.random() * 5,
+      sudutPutar: Math.random() * Math.PI * 2,
+      warna: warnaDaunAutumn[i % warnaDaunAutumn.length]
+    });
+  }
+
+  // Menggambar satu helai daun berbentuk oval runcing lengkap dengan tulang daun di tengah
+  function gambarSatuDaun(x, y, ukuran, sudut, warna) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(sudut);
+
+    ctx.fillStyle = warna;
+    ctx.beginPath();
+    ctx.moveTo(0, -ukuran);
+    ctx.quadraticCurveTo(ukuran * 0.85, 0, 0, ukuran);
+    ctx.quadraticCurveTo(-ukuran * 0.85, 0, 0, -ukuran);
+    ctx.fill();
+
+    // Garis tulang daun tipis di tengah agar bentuk daun terlihat jelas
+    ctx.strokeStyle = "rgba(63, 53, 38, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, -ukuran * 0.8);
+    ctx.lineTo(0, ukuran * 0.9);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // Menggambar lapisan gundukan dan taburan daun di dasar bawah peta (mirip tumpukan salju)
+  function gambarTumpukanDaunDiBawah() {
+    const lebar = kanvas.width;
+    const tinggi = kanvas.height;
+
+    // Lapisan gundukan belakang berwarna cokelat keemasan lembut
+    ctx.fillStyle = "rgba(180, 108, 42, 0.38)";
+    ctx.beginPath();
+    ctx.moveTo(0, tinggi);
+    for (let x = 0; x <= lebar; x = x + 20) {
+      const gelombang = Math.sin(x * 0.022) * 5 + Math.cos(x * 0.05) * 3;
+      ctx.lineTo(x, tinggi - 17 - gelombang);
+    }
+    ctx.lineTo(lebar, tinggi);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lapisan gundukan depan berwarna oranye musim gugur hangat
+    ctx.fillStyle = "rgba(217, 119, 36, 0.45)";
+    ctx.beginPath();
+    ctx.moveTo(0, tinggi);
+    for (let x = 0; x <= lebar; x = x + 20) {
+      const gelombang = Math.cos(x * 0.028) * 4 + Math.sin(x * 0.06) * 2.5;
+      ctx.lineTo(x, tinggi - 11 - gelombang);
+    }
+    ctx.lineTo(lebar, tinggi);
+    ctx.closePath();
+    ctx.fill();
+
+    // Taburan helai daun kecil di atas tumpukan bawah
+    for (let i = 0; i < daftarDaunTumpuk.length; i++) {
+      const daun = daftarDaunTumpuk[i];
+      const posisiX = daun.rasioX * lebar;
+      const posisiY = tinggi - daun.jarakDariBawah;
+      gambarSatuDaun(posisiX, posisiY, daun.ukuran, daun.sudutPutar, daun.warna);
+    }
+  }
+
+  function perbaruiFrameDaun() {
+    ctx.clearRect(0, 0, kanvas.width, kanvas.height);
+
+    if (efekDaunAktif) {
+      gambarTumpukanDaunDiBawah();
+
+      for (let i = 0; i < daftarDaunJatuh.length; i++) {
+        const daun = daftarDaunJatuh[i];
+
+        // Gerakkan daun turun sambil bergoyang kiri-kanan dan berputar pelan
+        daun.y = daun.y + daun.kecepatanY;
+        daun.sudutGoyang = daun.sudutGoyang + daun.kecepatanGoyang;
+        daun.x = daun.x + Math.sin(daun.sudutGoyang) * 0.7;
+        daun.sudutPutar = daun.sudutPutar + daun.kecepatanPutar;
+
+        // Jika sudah mencapai tumpukan bawah, kembalikan ke atas layar
+        if (daun.y > kanvas.height - 12) {
+          daun.y = -15;
+          daun.x = Math.random() * kanvas.width;
+        }
+
+        gambarSatuDaun(daun.x, daun.y, daun.ukuran, daun.sudutPutar, daun.warna);
+      }
+    }
+
+    requestAnimationFrame(perbaruiFrameDaun);
+  }
+
+  window.addEventListener("resize", sesuaikanUkuranKanvas);
+  requestAnimationFrame(perbaruiFrameDaun);
+}
+
+// Hubungkan tombol nyala/mati efek daun di pojok kanan atas peta
+const tombolDaun = document.getElementById("tombol-daun");
+if (tombolDaun) {
+  tombolDaun.addEventListener("click", function () {
+    efekDaunAktif = !efekDaunAktif;
+    tombolDaun.textContent = efekDaunAktif ? "🍂 Daun: Nyala" : "🍂 Daun: Mati";
+  });
+}
+
 // Pastikan ukuran peta Leaflet menyesuaikan ulang saat ukuran jendela atau orientasi HP berubah
 window.addEventListener("resize", function () {
   peta.invalidateSize();
 });
 
-// Jalankan gambar jalan, marker, dan sinkronisasi panel saat halaman pertama kali dibuka
+// Jalankan gambar jalan, marker, sinkronisasi panel, dan efek daun saat halaman dibuka
 gambarSemuaJalan();
 gambarSemuaMarker();
 perbaruiPanelPilihan();
 perbaruiTampilanKartuMode();
+mulaiEfekDaunAutumn();
