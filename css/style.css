@@ -1,4 +1,3 @@
-/* Reset dasar agar jarak bawaan browser tidak mengganggu tata letak layar penuh */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,14 +10,12 @@ body {
   color: #3f3526;
 }
 
-/* Membagi layar menjadi 2 kolom: panel kiri (380px) dan peta di sisa layar */
 .wadah-utama {
   display: flex;
   height: 100vh;
   width: 100%;
 }
 
-/* Panel kiri bertema kertas krem hangat dan bisa di-scroll jika isinya panjang */
 .panel-kiri {
   width: 380px;
   flex-shrink: 0;
@@ -31,7 +28,6 @@ body {
   scrollbar-color: #c2b798 #f4efe0;
 }
 
-/* Header panel memakai gradasi hijau olive tua ke hijau lumut hangat sesuai referensi */
 .header-panel {
   background: linear-gradient(135deg, #4b5d2a, #7b9142);
   color: #fffdf6;
@@ -68,7 +64,6 @@ body {
   gap: 14px;
 }
 
-/* Kartu krem terang bersudut membulat ala papan informasi taman */
 .kartu {
   background-color: #fffdf6;
   border: 1.5px solid #dfd7bc;
@@ -89,7 +84,6 @@ body {
   color: #6b5e4c;
 }
 
-/* Legenda mini warna marker di bawah petunjuk */
 .legenda-marker {
   margin-top: 10px;
   display: flex;
@@ -170,7 +164,6 @@ body {
   gap: 8px;
 }
 
-/* Baris item titik awal atau tujuan di dalam panel */
 .item-lokasi {
   display: flex;
   align-items: center;
@@ -196,7 +189,6 @@ body {
   word-break: break-word;
 }
 
-/* Lencana bulat "S" dan nomor tujuan di panel */
 .lencana-bulat {
   width: 24px;
   height: 24px;
@@ -218,7 +210,6 @@ body {
   background-color: #d97724;
 }
 
-/* Tombol silang kecil untuk menghapus item tujuan */
 .tombol-hapus {
   width: 24px;
   height: 24px;
@@ -298,7 +289,6 @@ body {
   font-size: 0.82rem;
 }
 
-/* Tampilan chip urutan kunjungan pada kartu hasil rute */
 .wadah-chip {
   display: flex;
   flex-wrap: wrap;
@@ -337,7 +327,6 @@ body {
   font-size: 0.82rem;
 }
 
-/* Kartu kecil rincian jarak dan jalan yang dilewati tiap ruas */
 .daftar-ruas {
   display: flex;
   flex-direction: column;
@@ -389,7 +378,6 @@ body {
   color: #6b5e4c;
 }
 
-/* Kotak gelap untuk menampilkan total jarak secara menonjol */
 .kotak-total {
   margin-top: 14px;
   padding: 14px;
@@ -412,7 +400,6 @@ body {
   font-weight: 800;
 }
 
-/* Pilihan mode radio berbentuk kartu */
 .daftar-mode {
   display: flex;
   flex-direction: column;
@@ -436,7 +423,6 @@ body {
   cursor: pointer;
 }
 
-/* Kartu mode yang sedang aktif diberi border dan latar halus warna tema */
 .kartu-mode.aktif {
   border-color: #4b5d2a;
   background-color: #eef3df;
@@ -455,7 +441,6 @@ body {
   color: #6b5e4c;
 }
 
-/* Kotak satu kalimat perbandingan jarak antar kedua mode */
 .kotak-perbandingan {
   margin-top: 10px;
   padding: 10px 12px;
@@ -485,7 +470,6 @@ body {
   background-color: #eef3df;
 }
 
-/* Tombol dan kotak hasil untuk kartu Mode Belajar */
 .baris-tombol-belajar {
   margin-top: 12px;
   display: flex;
@@ -533,14 +517,12 @@ body {
   word-break: break-word;
 }
 
-/* Khusus tampilan struktur pohon agar garis cabang ├── dan └── tidak patah ke baris baru */
 .teks-hasil-belajar.teks-pohon {
   white-space: pre;
   overflow-x: auto;
   padding-bottom: 4px;
 }
 
-/* Peta mengambil seluruh sisa lebar dan tinggi layar */
 .area-peta {
   position: relative;
   flex: 1;
@@ -553,7 +535,6 @@ body {
   height: 100%;
 }
 
-/* Kanvas efek daun musim gugur: pointer-events none agar tidak menghalangi klik di peta */
 .kanvas-daun {
   position: absolute;
   top: 0;
@@ -564,7 +545,6 @@ body {
   z-index: 650;
 }
 
-/* Tombol kecil untuk menyalakan/mematikan efek daun berguguran */
 .tombol-daun-peta {
   position: absolute;
   top: 12px;
@@ -585,12 +565,10 @@ body {
   background-color: #f8f1dc;
 }
 
-/* Sentuhan warna kertas hangat pada gambar peta agar serasi dengan tema */
 .leaflet-tile-pane {
   filter: sepia(15%) saturate(92%) contrast(98%);
 }
 
-/* Marker lokasi biasa: lingkaran biru kecil berborder putih dan bayangan */
 .marker-lokasi {
   width: 16px;
   height: 16px;
@@ -601,7 +579,6 @@ body {
   cursor: pointer;
 }
 
-/* Marker titik awal: lingkaran hijau bertuliskan "S" */
 .marker-awal {
   width: 28px;
   height: 28px;
@@ -618,7 +595,6 @@ body {
   cursor: pointer;
 }
 
-/* Marker titik tujuan: lingkaran oranye bernomor */
 .marker-tujuan {
   width: 26px;
   height: 26px;
@@ -635,7 +611,6 @@ body {
   cursor: pointer;
 }
 
-/* Marker Mode Belajar (BFS / DFS): lingkaran ungu bernomor langkah dengan animasi muncul */
 @keyframes menyalaUngu {
   0% {
     transform: scale(0.6);
@@ -665,7 +640,6 @@ body {
   animation: menyalaUngu 0.3s ease-out;
 }
 
-/* Ikon stickman kepala botak yang bergerak di sepanjang rute */
 @keyframes jalanStickman {
   0% {
     transform: translateY(0px) rotate(-4deg);
@@ -694,7 +668,6 @@ body {
   animation: jalanStickman 0.45s infinite ease-in-out;
 }
 
-/* Pengaturan khusus layar HP: peta pindah ke atas dan panel ke bawah peta */
 @media (max-width: 768px) {
   .wadah-utama {
     flex-direction: column-reverse;
@@ -729,7 +702,6 @@ body {
   }
 }
 
-/* Penyesuaian ekstra untuk layar HP kecil agar tombol nyaman disentuh */
 @media (max-width: 480px) {
   .baris-tombol {
     flex-direction: column;

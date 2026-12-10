@@ -1,9 +1,3 @@
-/*
- * data.js
- * Berisi daftar lokasi (node) dan daftar jalan penghubung (edge) di Kampus ITS Sukolilo.
- * File ini hanya menyimpan data mentah; perhitungan jarak dilakukan otomatis di algoritma.js.
- */
-
 const PUSAT_PETA = {
   lat: -7.2818,
   lng: 112.7948,
