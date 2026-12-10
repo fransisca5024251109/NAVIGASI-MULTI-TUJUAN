@@ -39,8 +39,6 @@ Aplikasi ini hanya memakai HTML, CSS, dan JavaScript biasa tanpa perlu instalasi
 
 ## Penjelasan Tiap Algoritma (`js/algoritma.js`)
 
-Seluruh algoritma ditulis terpisah dari kode tampilan agar mudah dipelajari dan diuji:
-
 1. **Rumus Haversine — `hitungJarakMeter(lat1, lng1, lat2, lng2)`**
    Menghitung jarak garis lurus dua titik koordinat di permukaan bumi yang melengkung (radius bumi `6.371.000` meter) ke satuan meter bulat. Dipakai untuk menghitung panjang tiap ruas jalan secara otomatis.
 2. **Representasi Graph (Adjacency List) — `buatGraph(daftarLokasi, daftarJalan)`**
@@ -57,32 +55,6 @@ Seluruh algoritma ditulis terpisah dari kode tampilan agar mudah dipelajari dan 
    * `ruteGreedy` (*Nearest Neighbor*) menjalankan Dijkstra dari posisi sekarang ke seluruh tujuan yang tersisa, lalu memilih tujuan dengan **jarak lewat jalan** paling pendek sebagai tujuan berikutnya.
 7. **Struktur Tree — `buatPohon(graph, idAwal)`**
    Membangun pohon penelusuran (*BFS Spanning Tree*) di mana `idAwal` menjadi **akar (root)** (`induk: null`), dan setiap node memiliki daftar `anak` yang pertama kali dijangkau lewat BFS sehingga bebas siklus.
-
----
-
-## Catatan Penting: Greedy Tidak Selalu Menghasilkan Rute Total Terpendek
-
-Strategi **Greedy (Nearest Neighbor)** hanya mengambil keputusan terbaik **secara lokal** pada setiap langkah (selalu memilih tujuan terdekat dari posisi saat ini), tanpa mempertimbangkan dampaknya terhadap langkah-langkah sisa di belakang.
-
-**Mengapa bisa tidak optimal secara global?**
-Misalkan dari titik `S` ada dua tujuan: `A` (jarak 100 m ke kiri) dan `B` (jarak 120 m ke kanan), sedangkan tujuan terakhir `C` berada di ujung kanan dekat `B`.
-* **Greedy** akan memilih `A` dulu (karena `100 m < 120 m`), lalu harus berbalik jauh melewati `S` menuju `B` dan `C`.
-* Padahal rute `S -> B -> C -> A` atau rute lain bisa memiliki **total jarak lebih pendek**.
-
-Meskipun tidak selalu optimal untuk masalah urutan kunjungan banyak titik (*Traveling Salesperson Problem*), Greedy memiliki kompleksitas jauh lebih cepat (`O(k^2)` pemanggilan Dijkstra untuk `k` tujuan) dibanding mencoba seluruh permutasi (`O(k!)`), sehingga sangat praktis untuk aplikasi nyata.
-
----
-
-## Kaitan dengan Materi EAS (EC234303)
-
-| Materi EAS | Konsep yang Diterapkan | Implementasi di Proyek |
-| :--- | :--- | :--- |
-| **Graph** | Representasi simpul (lokasi), sisi dua arah (jalan), dan bobot (jarak meter Haversine) dalam bentuk *Adjacency List*. | `daftarLokasi`, `daftarJalan`, `buatGraph()` |
-| **Tree** | Struktur hierarkis bebas siklus dengan akar (`induk: null`), induk, dan anak hasil penelusuran melebar. | `buatPohon()` & tampilan pohon berindentasi |
-| **BFS** | Penelusuran melebar lapis demi lapis memakai *Queue* (`shift`), dipakai untuk cek keterhubungan dan pohon. | `bfs()` & `semuaTerhubung()` |
-| **DFS** | Penelusuran mendalam dengan *backtracking* menggunakan fungsi rekursif. | `dfs()` |
-| **Dijkstra** | Pencarian jalur terpendek (*single-source shortest path*) pada graph berbobot dengan relaksasi dan pelacakan `nodeSebelumnya`. | `dijkstra()` |
-| **Greedy** | Pengambilan keputusan terbaik di tiap langkah (*Nearest Neighbor* berdasar jarak jalan Dijkstra) beserta analisis bahwa hasil lokal belum tentu optimal global. | `ruteGreedy()` & kalimat perbandingan |
 
 ---
 
